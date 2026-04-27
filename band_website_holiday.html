@@ -1,0 +1,376 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+JP:wght@400;700&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --yellow: #FFE000; --yellow-dark: #F5C400; --yellow-light: #FFF7B0;
+    --yellow-mid: #FFD000; --black: #1A1400; --gray: #3D3600; --border: #D4A800;
+  }
+  .site { font-family: 'Noto Sans JP', sans-serif; background: var(--yellow); min-height: 100vh; color: var(--black); }
+  .nav { background: var(--black); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px; position: sticky; top: 0; z-index: 100; }
+  .nav-logo { font-family: 'Black Han Sans', sans-serif; font-size: 22px; color: var(--yellow); letter-spacing: 2px; }
+  .nav-links { display: flex; gap: 24px; }
+  .nav-links a { color: #ccc; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 1px; transition: color 0.2s; cursor: pointer; }
+  .nav-links a:hover { color: var(--yellow); }
+  .hero { background: var(--black); padding: 60px 2rem 56px; text-align: center; border-bottom: 4px solid var(--yellow); }
+  .hero-band { font-family: 'Black Han Sans', sans-serif; font-size: 64px; color: var(--yellow); line-height: 1; letter-spacing: 6px; text-shadow: 4px 4px 0 #5a4400; }
+  .hero-tagline { color: #aaa; font-size: 14px; letter-spacing: 3px; margin-top: 12px; font-weight: 700; }
+  .hero-btns { margin-top: 28px; display: flex; gap: 12px; justify-content: center; }
+  .btn-primary { background: var(--yellow); color: var(--black); border: none; padding: 11px 28px; font-weight: 700; font-size: 14px; cursor: pointer; border-radius: 2px; letter-spacing: 1px; transition: background 0.2s, transform 0.1s; }
+  .btn-primary:hover { background: var(--yellow-dark); transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--yellow); border: 2px solid var(--yellow); padding: 11px 28px; font-weight: 700; font-size: 14px; cursor: pointer; border-radius: 2px; letter-spacing: 1px; transition: background 0.2s; }
+  .btn-outline:hover { background: rgba(255,224,0,0.12); }
+  .section { padding: 52px 2rem; max-width: 900px; margin: 0 auto; }
+  .section-title { font-family: 'Black Han Sans', sans-serif; font-size: 28px; letter-spacing: 3px; border-left: 5px solid var(--black); padding-left: 14px; margin-bottom: 28px; }
+  .section-divider { border: none; border-top: 2px dashed var(--border); margin: 0; }
+  .admin-toggle { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+  .admin-badge { background: var(--black); color: var(--yellow); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 2px; letter-spacing: 2px; }
+  .toggle-btn { background: var(--black); color: var(--yellow); border: none; padding: 7px 16px; font-size: 12px; font-weight: 700; cursor: pointer; border-radius: 2px; letter-spacing: 1px; }
+  .toggle-btn.active { background: #5a4400; }
+  .admin-form { background: var(--black); border-radius: 4px; padding: 20px; margin-bottom: 24px; display: none; }
+  .admin-form.open { display: block; }
+  .admin-form h3 { color: var(--yellow); font-size: 14px; font-weight: 700; letter-spacing: 2px; margin-bottom: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .form-row.full { grid-template-columns: 1fr; }
+  .form-group label { display: block; font-size: 11px; font-weight: 700; color: #999; letter-spacing: 1px; margin-bottom: 5px; }
+  .form-group input, .form-group textarea { width: 100%; background: #2a2200; border: 1px solid #5a4400; color: #fff; padding: 8px 10px; font-size: 13px; border-radius: 2px; font-family: 'Noto Sans JP', sans-serif; outline: none; }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--yellow); }
+  .form-group textarea { resize: vertical; min-height: 80px; line-height: 1.7; }
+  .btn-add { background: var(--yellow); color: var(--black); border: none; padding: 9px 22px; font-weight: 700; font-size: 13px; cursor: pointer; border-radius: 2px; margin-top: 8px; letter-spacing: 1px; }
+  .btn-add:hover { background: var(--yellow-dark); }
+  .live-list { display: flex; flex-direction: column; gap: 16px; }
+  .live-card { background: var(--black); color: #fff; border-radius: 4px; padding: 18px 20px; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start; border-left: 5px solid var(--yellow); }
+  .live-date { font-size: 11px; color: var(--yellow); font-weight: 700; letter-spacing: 2px; margin-bottom: 4px; }
+  .live-title { font-size: 17px; font-weight: 700; margin-bottom: 4px; color: #fff; }
+  .live-venue { font-size: 13px; color: #aaa; margin-bottom: 2px; }
+  .live-price { font-size: 12px; color: #777; }
+  .card-btns { display: flex; gap: 8px; align-items: center; flex-direction: column; }
+  .btn-reserve { background: var(--yellow); color: var(--black); border: none; padding: 8px 16px; font-weight: 700; font-size: 12px; cursor: pointer; border-radius: 2px; white-space: nowrap; letter-spacing: 1px; transition: background 0.2s; }
+  .btn-reserve:hover { background: var(--yellow-dark); }
+  .btn-delete-live { background: transparent; color: #777; border: 1px solid #555; padding: 5px 10px; font-size: 11px; cursor: pointer; border-radius: 2px; white-space: nowrap; }
+  .btn-delete-live:hover { color: #ff6b6b; border-color: #ff6b6b; }
+  .live-empty { color: #888; font-size: 14px; padding: 20px 0; }
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 200; align-items: center; justify-content: center; }
+  .modal-bg.open { display: flex; }
+  .modal { background: var(--yellow-light); border: 3px solid var(--black); border-radius: 4px; padding: 28px; width: 380px; max-width: 95vw; }
+  .modal h3 { font-family: 'Black Han Sans', sans-serif; font-size: 20px; margin-bottom: 6px; color: var(--black); letter-spacing: 2px; }
+  .modal-show { font-size: 13px; color: var(--gray); margin-bottom: 20px; font-weight: 700; }
+  .modal-group { margin-bottom: 14px; }
+  .modal-group label { display: block; font-size: 12px; font-weight: 700; color: var(--gray); letter-spacing: 1px; margin-bottom: 5px; }
+  .modal-group input, .modal-group select { width: 100%; background: #fff; border: 2px solid var(--black); color: var(--black); padding: 9px 12px; font-size: 14px; border-radius: 2px; font-family: 'Noto Sans JP', sans-serif; outline: none; }
+  .modal-btns { display: flex; gap: 10px; margin-top: 18px; }
+  .btn-cancel { background: transparent; border: 2px solid var(--black); color: var(--black); padding: 9px 18px; font-weight: 700; font-size: 13px; cursor: pointer; border-radius: 2px; flex: 1; }
+  .btn-submit { background: var(--black); color: var(--yellow); border: none; padding: 9px 18px; font-weight: 700; font-size: 13px; cursor: pointer; border-radius: 2px; flex: 2; letter-spacing: 1px; }
+  .reserves-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .filter-select { background: var(--black); color: var(--yellow); border: none; padding: 7px 12px; font-size: 13px; font-weight: 700; border-radius: 2px; font-family: 'Noto Sans JP', sans-serif; cursor: pointer; outline: none; }
+  .reserve-list { display: flex; flex-direction: column; gap: 10px; }
+  .reserve-item { background: #fff; border: 1.5px solid var(--border); border-radius: 3px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
+  .reserve-name { font-weight: 700; font-size: 15px; }
+  .reserve-show { font-size: 12px; color: var(--gray); margin-top: 2px; }
+  .reserve-count { background: var(--black); color: var(--yellow); font-weight: 700; font-size: 13px; padding: 4px 12px; border-radius: 2px; white-space: nowrap; }
+  .reserve-empty { font-size: 14px; color: #888; }
+  .toast { display: none; position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--black); color: var(--yellow); padding: 12px 28px; font-weight: 700; font-size: 14px; border-radius: 3px; z-index: 300; letter-spacing: 1px; white-space: nowrap; }
+  .toast.show { display: block; }
+  .about-box { background: var(--black); color: #ddd; border-radius: 4px; padding: 28px; font-size: 14px; line-height: 1.9; border-left: 5px solid var(--yellow); position: relative; }
+  .about-box strong { color: var(--yellow); }
+  .footer { background: var(--black); text-align: center; padding: 20px; font-size: 12px; color: #555; letter-spacing: 1px; border-top: 3px solid var(--yellow); margin-top: 24px; }
+  .footer span { color: var(--yellow); }
+  .section-scroll { scroll-margin-top: 64px; }
+
+  /* Inline edit styles */
+  .editable-field { display: inline-block; position: relative; cursor: pointer; border-bottom: 1.5px dashed rgba(255,224,0,0.4); transition: border-color 0.2s; }
+  .editable-field:hover { border-bottom-color: var(--yellow); }
+  .edit-hint { font-size: 10px; color: #666; letter-spacing: 1px; margin-left: 8px; opacity: 0; transition: opacity 0.2s; font-weight: 400; }
+  .editable-field:hover .edit-hint { opacity: 1; }
+  .inline-edit-wrap { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .inline-input { background: #2a2200; border: 1px solid var(--yellow); color: #fff; padding: 6px 10px; font-size: 13px; border-radius: 2px; font-family: 'Noto Sans JP', sans-serif; outline: none; min-width: 220px; }
+  .inline-input.wide { min-width: 340px; }
+  .btn-inline-save { background: var(--yellow); color: var(--black); border: none; padding: 6px 14px; font-weight: 700; font-size: 12px; cursor: pointer; border-radius: 2px; }
+  .btn-inline-cancel { background: transparent; color: #aaa; border: 1px solid #555; padding: 6px 10px; font-size: 12px; cursor: pointer; border-radius: 2px; }
+
+  /* Settings panel */
+  .settings-panel { background: var(--black); border-radius: 4px; padding: 20px; margin-bottom: 24px; display: none; }
+  .settings-panel.open { display: block; }
+  .settings-panel h3 { color: var(--yellow); font-size: 14px; font-weight: 700; letter-spacing: 2px; margin-bottom: 16px; }
+  .settings-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .settings-row label { font-size: 12px; font-weight: 700; color: #999; letter-spacing: 1px; min-width: 100px; }
+  .settings-row input, .settings-row textarea { flex: 1; background: #2a2200; border: 1px solid #5a4400; color: #fff; padding: 7px 10px; font-size: 13px; border-radius: 2px; font-family: 'Noto Sans JP', sans-serif; outline: none; }
+  .settings-row textarea { min-height: 72px; resize: vertical; line-height: 1.7; }
+  .settings-row input:focus, .settings-row textarea:focus { border-color: var(--yellow); }
+</style>
+
+<div class="site">
+  <nav class="nav">
+    <div class="nav-logo" id="nav-band-name">HOLIDAY</div>
+    <div class="nav-links">
+      <a onclick="scrollTo('live')">LIVE</a>
+      <a onclick="scrollTo('reserve')">取り置き</a>
+      <a onclick="scrollTo('about')">ABOUT</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-band" id="hero-band-name">HOLIDAY</div>
+    <div class="hero-tagline" id="hero-tagline">MELODIC PUNK · SINCE 2023</div>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollTo('live')">ライブ情報</button>
+      <button class="btn-outline" onclick="scrollTo('reserve')">取り置きする</button>
+    </div>
+  </div>
+
+  <div class="section section-scroll" id="live">
+    <div class="admin-toggle">
+      <div class="admin-badge">管理</div>
+      <button class="toggle-btn" onclick="togglePanel('add-live-form', this)">＋ ライブ追加</button>
+      <button class="toggle-btn" onclick="togglePanel('settings-form', this)">⚙ HP設定</button>
+    </div>
+
+    <!-- Live Add Form -->
+    <div class="admin-form" id="add-live-form">
+      <h3>新しいライブ情報を追加</h3>
+      <div class="form-row">
+        <div class="form-group"><label>公演名</label><input type="text" id="new-title" placeholder="例: ワンマンライブ 春" /></div>
+        <div class="form-group"><label>日程</label><input type="date" id="new-date" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>会場</label><input type="text" id="new-venue" placeholder="例: 渋谷CLUB QUATTRO" /></div>
+        <div class="form-group"><label>料金</label><input type="text" id="new-price" placeholder="例: ¥2,500（当日¥3,000）" /></div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group"><label>備考</label><input type="text" id="new-note" placeholder="例: OPEN 18:00 / START 19:00" /></div>
+      </div>
+      <button class="btn-add" onclick="addLive()">追加する</button>
+    </div>
+
+    <!-- Settings Form -->
+    <div class="settings-panel" id="settings-form">
+      <h3>HP設定</h3>
+      <div class="settings-row">
+        <label>バンド名</label>
+        <input type="text" id="set-bandname" placeholder="HOLIDAY" />
+      </div>
+      <div class="settings-row">
+        <label>タグライン</label>
+        <input type="text" id="set-tagline" placeholder="MELODIC PUNK · SINCE 2023" />
+      </div>
+      <div class="settings-row">
+        <label>メールアドレス</label>
+        <input type="text" id="set-email" placeholder="holiday.kyujitsu@gmail.com" />
+      </div>
+      <div class="settings-row" style="align-items:flex-start">
+        <label style="padding-top:6px">About文章</label>
+        <textarea id="set-about"></textarea>
+      </div>
+      <button class="btn-add" onclick="saveSettings()">保存する</button>
+    </div>
+
+    <div class="section-title">LIVE</div>
+    <div class="live-list" id="live-list"></div>
+  </div>
+
+  <hr class="section-divider" />
+
+  <div class="section section-scroll" id="reserve">
+    <div class="reserves-header">
+      <div class="section-title" style="margin-bottom:0">取り置き一覧</div>
+      <select class="filter-select" id="filter-select" onchange="renderReserves()"><option value="all">すべて</option></select>
+    </div>
+    <div class="reserve-list" id="reserve-list"></div>
+  </div>
+
+  <hr class="section-divider" />
+
+  <div class="section section-scroll" id="about">
+    <div class="section-title">ABOUT</div>
+    <div class="about-box" id="about-box"></div>
+  </div>
+
+  <div class="footer">© 2025 <span id="footer-name">HOLIDAY</span>. ALL RIGHTS RESERVED.</div>
+</div>
+
+<!-- Reserve Modal -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h3>取り置き申し込み</h3>
+    <div class="modal-show" id="modal-show-name"></div>
+    <div class="modal-group"><label>お名前</label><input type="text" id="res-name" placeholder="山田 太郎" /></div>
+    <div class="modal-group">
+      <label>枚数</label>
+      <select id="res-count">
+        <option value="1">1枚</option><option value="2">2枚</option><option value="3">3枚</option>
+        <option value="4">4枚</option><option value="5">5枚</option>
+      </select>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">キャンセル</button>
+      <button class="btn-submit" onclick="submitReserve()">申し込む</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  let siteData = {
+    bandName: 'HOLIDAY',
+    tagline: 'MELODIC PUNK · SINCE 2023',
+    email: 'holiday.kyujitsu@gmail.com',
+    about: '東京を拠点に活動するメロディックパンクバンド、HOLIDAY。\n2023年に結成し、キャッチーなメロディと激しいサウンドでライブシーンを盛り上げています。\n\nメンバー：ヴォーカル / ギター / ベース / ドラム'
+  };
+
+  let lives = [
+    { id: 1, title: 'ワンマンライブ「夏休み」', date: '2025-07-20', venue: '渋谷CLUB QUATTRO', price: '¥2,500（当日¥3,000）', note: 'OPEN 18:00 / START 19:00' },
+    { id: 2, title: '対バンライブ「PUNK SUMMIT」', date: '2025-08-10', venue: '下北沢SHELTER', price: '¥2,000（当日¥2,500）', note: 'OPEN 17:30 / START 18:00' },
+  ];
+  let reserves = [];
+  let currentShowId = null;
+  let nextId = 3;
+
+  function scrollTo(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+
+  function togglePanel(id, btn) {
+    const panel = document.getElementById(id);
+    const isOpen = panel.classList.contains('open');
+    document.querySelectorAll('.admin-form, .settings-panel').forEach(el => el.classList.remove('open'));
+    document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+    if (!isOpen) { panel.classList.add('open'); btn.classList.add('active'); }
+    else { btn.classList.remove('active'); }
+    if (id === 'settings-form' && !isOpen) loadSettingsForm();
+  }
+
+  function loadSettingsForm() {
+    document.getElementById('set-bandname').value = siteData.bandName;
+    document.getElementById('set-tagline').value = siteData.tagline;
+    document.getElementById('set-email').value = siteData.email;
+    document.getElementById('set-about').value = siteData.about;
+  }
+
+  function saveSettings() {
+    const name = document.getElementById('set-bandname').value.trim() || siteData.bandName;
+    const tagline = document.getElementById('set-tagline').value.trim() || siteData.tagline;
+    const email = document.getElementById('set-email').value.trim() || siteData.email;
+    const about = document.getElementById('set-about').value.trim() || siteData.about;
+    siteData = { bandName: name, tagline: tagline.toUpperCase(), email, about };
+    applySettings();
+    document.getElementById('settings-form').classList.remove('open');
+    document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+    showToast('設定を保存しました！');
+  }
+
+  function applySettings() {
+    document.getElementById('nav-band-name').textContent = siteData.bandName;
+    document.getElementById('hero-band-name').textContent = siteData.bandName;
+    document.getElementById('hero-tagline').textContent = siteData.tagline;
+    document.getElementById('footer-name').textContent = siteData.bandName;
+    renderAbout();
+  }
+
+  function renderAbout() {
+    const lines = siteData.about.replace(/HOLIDAY|holiday/g, siteData.bandName);
+    document.getElementById('about-box').innerHTML =
+      lines.split('\n').map(l => l.trim() === '' ? '<br>' : `<span>${l.replace(new RegExp(siteData.bandName, 'gi'), `<strong>${siteData.bandName}</strong>`)}</span>`).join('<br>') +
+      `<br><br>お問い合わせ：<strong><a href="mailto:${siteData.email}" style="color:var(--yellow)">${siteData.email}</a></strong>`;
+  }
+
+  function formatDate(d) {
+    const dt = new Date(d + 'T00:00:00');
+    return dt.toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' });
+  }
+
+  function renderLives() {
+    const list = document.getElementById('live-list');
+    if (lives.length === 0) { list.innerHTML = '<div class="live-empty">現在予定されているライブはありません。</div>'; updateFilter(); return; }
+    list.innerHTML = lives.map(l => `
+      <div class="live-card">
+        <div class="live-card-info">
+          <div class="live-date">${formatDate(l.date)}</div>
+          <div class="live-title">${l.title}</div>
+          <div class="live-venue">${l.venue}</div>
+          <div class="live-price">${l.price}${l.note ? ' · ' + l.note : ''}</div>
+        </div>
+        <div class="card-btns">
+          <button class="btn-reserve" onclick="openModal(${l.id})">取り置き</button>
+          <button class="btn-delete-live" onclick="deleteLive(${l.id})">削除</button>
+        </div>
+      </div>
+    `).join('');
+    updateFilter();
+  }
+
+  function deleteLive(id) {
+    if (!confirm('このライブ情報を削除しますか？')) return;
+    lives = lives.filter(l => l.id !== id);
+    renderLives();
+    renderReserves();
+    showToast('ライブ情報を削除しました');
+  }
+
+  function updateFilter() {
+    const sel = document.getElementById('filter-select');
+    const prev = sel.value;
+    sel.innerHTML = '<option value="all">すべて</option>' + lives.map(l => `<option value="${l.id}">${l.title}</option>`).join('');
+    if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+    renderReserves();
+  }
+
+  function renderReserves() {
+    const filter = document.getElementById('filter-select').value;
+    const list = document.getElementById('reserve-list');
+    const filtered = filter === 'all' ? reserves : reserves.filter(r => r.showId == filter);
+    if (filtered.length === 0) { list.innerHTML = '<div class="reserve-empty">まだ取り置きの申し込みはありません。</div>'; return; }
+    list.innerHTML = filtered.map(r => `
+      <div class="reserve-item">
+        <div><div class="reserve-name">${r.name}</div><div class="reserve-show">${r.showTitle}</div></div>
+        <div class="reserve-count">${r.count}枚</div>
+      </div>
+    `).join('');
+  }
+
+  function openModal(id) {
+    currentShowId = id;
+    const live = lives.find(l => l.id === id);
+    document.getElementById('modal-show-name').textContent = live.title + '　' + formatDate(live.date);
+    document.getElementById('res-name').value = '';
+    document.getElementById('res-count').value = '1';
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function closeModal() { document.getElementById('modal').classList.remove('open'); currentShowId = null; }
+
+  function submitReserve() {
+    const name = document.getElementById('res-name').value.trim();
+    const count = document.getElementById('res-count').value;
+    if (!name) { alert('お名前を入力してください。'); return; }
+    const live = lives.find(l => l.id === currentShowId);
+    reserves.push({ name, count: parseInt(count), showId: currentShowId, showTitle: live.title });
+    closeModal(); renderReserves();
+    showToast('取り置きを受け付けました！');
+  }
+
+  function addLive() {
+    const title = document.getElementById('new-title').value.trim();
+    const date = document.getElementById('new-date').value;
+    const venue = document.getElementById('new-venue').value.trim();
+    const price = document.getElementById('new-price').value.trim();
+    const note = document.getElementById('new-note').value.trim();
+    if (!title || !date || !venue) { alert('公演名・日程・会場は必須です。'); return; }
+    lives.push({ id: nextId++, title, date, venue, price: price || '詳細未定', note });
+    lives.sort((a, b) => a.date.localeCompare(b.date));
+    ['new-title','new-date','new-venue','new-price','new-note'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('add-live-form').classList.remove('open');
+    document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+    renderLives();
+    showToast('ライブ情報を追加しました！');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  applySettings();
+  renderLives();
+  renderReserves();
+</script>
